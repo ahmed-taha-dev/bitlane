@@ -1,0 +1,97 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1080px;overflow:hidden}
+body{background:radial-gradient(120% 90% at 50% 0%,#0a3d30 0%,#04231c 55%,#031a15 100%);color:#f4eddd;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif}
+.frame{width:1080px;height:1080px;padding:44px 52px 40px;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;gap:14px}
+.mark{font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#d7b26d;font-size:26px;letter-spacing:-.06em}
+.nm{font-weight:700;font-size:28px;color:#f4dfa8}
+.sp{flex:1}
+.badge{font-size:19px;font-weight:600;color:#f4dfa8;border:1.5px solid rgba(215,178,109,.55);background:rgba(215,178,109,.12);border-radius:999px;padding:8px 20px}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:10px 0 8px}
+.cap{text-align:center}
+.cap b{display:block;font-size:27px;color:#f4dfa8;font-weight:600}
+.cap span{display:block;font-size:19px;color:#a9bcb2;margin-top:6px}
+.paper{width:100%;max-width:920px;min-height:660px;display:flex;flex-direction:column;justify-content:center;background:#f7f1e3;color:#0d2b23;border-radius:24px;padding:40px 44px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.dark{width:100%;max-width:920px;min-height:660px;display:flex;flex-direction:column;justify-content:center;background:#073328;border:1.5px solid rgba(215,178,109,.3);border-radius:24px;padding:38px 40px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+h3{font-size:32px;font-weight:700}
+.muted{color:#6b7d75;font-size:19px}
+.row{display:flex;align-items:center;gap:12px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 18px}
+.kpi{background:rgba(4,35,28,.6);border:1px solid rgba(215,178,109,.28);border-radius:14px;padding:14px 16px}
+.kpi small{display:block;font-size:15px;color:#a9bcb2}
+.kpi b{display:block;font-size:30px;color:#f4dfa8;margin-top:4px;font-family:ui-monospace,Menlo,monospace}
+.bars{display:flex;align-items:flex-end;gap:10px;height:110px;padding:10px 4px 0;border-bottom:1px solid rgba(215,178,109,.25)}
+.bars i{flex:1;background:linear-gradient(180deg,#d7b26d,#8d6f3c);border-radius:6px 6px 0 0}
+.tbl{margin-top:14px;font-size:17px}
+.tbl div{display:flex;justify-content:space-between;padding:9px 2px;border-bottom:1px dashed rgba(215,178,109,.2);color:#d8cdb6}
+.tbl div b{color:#f4dfa8;font-weight:600}
+.inv{display:flex;justify-content:space-between;font-size:17px;padding:10px 0;border-bottom:1px dashed #cfc4ad}
+.tot{display:flex;justify-content:space-between;font-size:23px;font-weight:700;padding-top:16px;color:#0d2b23}
+.prod{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.prod .it{background:#fff;border:1px solid #e2d9c6;border-radius:14px;overflow:hidden}
+.prod .ph{height:150px;background:linear-gradient(135deg,#d9cdb4,#efe7d4);display:grid;place-items:center;color:#8a7a5c;font-size:14px}
+.prod .tx{padding:9px 11px;font-size:15px;color:#0d2b23}
+.prod .tx b{display:block;font-size:18px}
+.prod .tx span{color:#7a6a4d;font-size:15px}
+.hero-mock{border-radius:16px;overflow:hidden;background:linear-gradient(160deg,#0f4436,#082e25);color:#f4eddd;padding:30px;text-align:center}
+.hero-mock h4{font-size:34px;color:#f4dfa8}
+.hero-mock p{font-size:18px;color:#cfc4ad;margin-top:8px}
+.btn{display:inline-block;margin-top:16px;background:#d7b26d;color:#04231c;font-weight:700;font-size:18px;border-radius:999px;padding:11px 28px}
+.feats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;color:#0d2b23;font-size:16px}
+.feats div{background:#fff;border:1px solid #e2d9c6;border-radius:12px;padding:12px}
+.menu-item{display:flex;justify-content:space-between;padding:11px 2px;border-bottom:1px dashed #cfc4ad;font-size:18px}
+.menu-item b{font-weight:600}
+.menu-item span{color:#6b7d75}
+.qr{width:104px;height:104px;border-radius:10px;background:#fff;padding:6px}
+.invite{text-align:center;background:#fffdf7;border:2px solid #d7b26d;border-radius:20px;padding:34px 28px}
+.invite .orn{font-size:26px;color:#c39b52;letter-spacing:.5em}
+.invite h4{font-size:40px;color:#0d2b23;margin:12px 0 6px}
+.invite p{font-size:19px;color:#6b7d75}
+.invite .dt{margin-top:18px;font-size:20px;color:#0d2b23;font-weight:600}
+.logos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.logo-tile{background:#fffdf7;border:1px solid #e2d9c6;border-radius:16px;height:190px;display:grid;place-items:center;text-align:center;color:#0d2b23}
+.logo-tile .mono{width:64px;height:64px;border-radius:50%;background:#0d3b2f;color:#f4dfa8;display:grid;place-items:center;font-size:26px;font-weight:700;margin:0 auto 10px}
+.logo-tile b{font-size:19px;display:block}
+.logo-tile small{font-size:13px;color:#8a7a5c}
+.post{width:520px;background:#0d3b2f;border:2px solid #d7b26d;border-radius:18px;padding:34px 30px;text-align:center;color:#f4eddd}
+.post h4{font-size:34px;color:#f4dfa8}
+.post p{font-size:19px;color:#d8cdb6;margin-top:10px;line-height:1.8}
+.cv{display:flex;gap:22px}
+.cv .side{width:230px;border-inline-end:1px solid #e2d9c6;padding-inline-end:18px}
+.cv .side div{height:12px;background:#e6dcc6;border-radius:6px;margin-bottom:10px}
+.cv h4{font-size:26px;color:#0d2b23}
+.cv .body{flex:1}
+.cv .body p{font-size:17px;color:#6b7d75;line-height:2.1}
+.cv .body div{height:11px;background:#ece3cf;border-radius:6px;margin:9px 0}
+.tr{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.tr div{background:#fff;border:1px solid #e2d9c6;border-radius:14px;padding:18px;font-size:17px;line-height:2;color:#0d2b23}
+.tr div h5{font-size:15px;color:#8a7a5c;margin-bottom:8px;font-weight:600}
+</style></head>
+<body><div class="frame">
+ <div class="top"><span class="mark">&lt;/&gt;</span><span class="nm">Bitlane</span><span class="sp"></span><span class="badge">نموذج توضيحي</span></div>
+ <div class="stage" id="stage"></div>
+ <div class="cap"><b id="capT"></b><span id="capS"></span></div>
+</div>
+<script>
+const P={
+ 'sys-dash':{t:'لوحة تحكم لإدارة محل',s:'مبيعات اليوم والتقارير في شاشة واحدة',h:'<div class="dark"><div class="row"><h3>لوحة التحكم</h3><span style="flex:1"></span><span class="muted" style="color:#a9bcb2">مقهى المرسى</span></div><div class="kpis"><div class="kpi"><small>مبيعات اليوم</small><b>1,240</b></div><div class="kpi"><small>عدد الطلبات</small><b>38</b></div><div class="kpi"><small>أصناف منخفضة</small><b>4</b></div></div><div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:80%"></i><i style="height:58%"></i><i style="height:92%"></i><i style="height:70%"></i></div><div class="tbl"><div><span>طلب 1042 · تيك أواي</span><b>64</b></div><div><span>طلب 1043 · صالة</span><b>128</b></div><div><span>طلب 1044 · توصيل</span><b>92</b></div></div></div>'},
+ 'sys-inv':{t:'فاتورة مبيعات',s:'تُصدر تلقائياً بعد كل طلب',h:'<div class="paper"><div class="row"><h3>فاتورة رقم 1042</h3><span style="flex:1"></span><span class="muted">١٢ مارس ٢٠٢٧</span></div><div style="margin-top:18px"><div class="inv"><span>قهوة عربية × 2</span><span>36</span></div><div class="inv"><span>كيك التمر × 1</span><span>24</span></div><div class="inv"><span>ماء معدني × 2</span><span>8</span></div></div><div class="tot"><span>الإجمالي</span><span>68</span></div><p class="muted" style="margin-top:14px">ضريبة القيمة المضافة مشمولة · شكراً لزيارتكم</p></div>'},
+ 'web-shop':{t:'متجر إلكتروني',s:'عرض المنتجات والأسعار وسلة الطلب',h:'<div class="paper"><div class="row"><h3>متجر نُور</h3><span style="flex:1"></span><span class="muted">السلة (2)</span></div><div class="prod"><div class="it"><div class="ph">صورة المنتج</div><div class="tx"><b>عباية كلاسيك</b><span>249</span></div></div><div class="it"><div class="ph">صورة المنتج</div><div class="tx"><b>شال حرير</b><span>129</span></div></div><div class="it"><div class="ph">صورة المنتج</div><div class="tx"><b>حقيبة جلد</b><span>319</span></div></div><div class="it"><div class="ph">صورة المنتج</div><div class="tx"><b>عطر شرقي</b><span>189</span></div></div></div></div>'},
+ 'web-site':{t:'موقع تعريفي',s:'صفحة أولى لنشاط تجاري',h:'<div class="paper"><div class="hero-mock"><h4>صالون لمسة</h4><p>عناية بالشعر والبشرة، بحجز مسبق</p><span class="btn">احجز موعدك</span></div><div class="feats"><div>حجز إلكتروني في دقيقة</div><div>أسعار واضحة</div><div>مواعيد تناسبك</div></div></div>'},
+ 'menu':{t:'قائمة طعام رقمية',s:'تُفتح بمسح رمز QR',h:'<div class="paper"><div class="row"><div><h3>قائمة الطعام</h3><p class="muted">مطبخ السنابل</p></div><span style="flex:1"></span><img class="qr" src="qr-menu.png" alt=""></div><div style="margin-top:14px"><div class="menu-item"><b>كبسة دجاج</b><span>48</span></div><div class="menu-item"><b>مشاوي مشكّلة</b><span>95</span></div><div class="menu-item"><b>حمص بالطحينة</b><span>22</span></div><div class="menu-item"><b>كنافة بالقشطة</b><span>26</span></div></div></div>'},
+ 'invite':{t:'دعوة زفاف إلكترونية',s:'بتأكيد الحضور وموقع القاعة',h:'<div class="paper" style="padding:18px"><div class="invite"><div class="orn">✦ ✦ ✦</div><h4>دعوة زفاف</h4><p>يتشرّفان بدعوتكم لمشاركتهما الفرح</p><div class="dt">الجمعة ١٢ مارس ٢٠٢٧ · الساعة ٨ مساءً</div><p style="margin-top:8px">قاعة المرسى — الشارقة</p><span class="btn">تأكيد الحضور</span><p style="margin-top:10px;font-size:16px">الموقع على الخريطة · عدد المصاحبين</p></div></div>'},
+ 'logo':{t:'هوية بصرية وشعارات',s:'ثلاثة مقترحات لعلامات مختلفة',h:'<div class="paper"><h3>مقترحات شعارات</h3><p class="muted" style="margin-bottom:16px">كل شعار يُسلَّم بملف مفتوح وجميع المقاسات</p><div class="logos"><div class="logo-tile"><div><div class="mono">ن</div><b>نُور</b><small>أزياء</small></div></div><div class="logo-tile"><div><div class="mono">س</div><b>السنابل</b><small>مخبز</small></div></div><div class="logo-tile"><div><div class="mono">ل</div><b>لمسة</b><small>صالون</small></div></div></div></div>'},
+ 'post':{t:'منشور إعلاني',s:'جاهز للنشر على حسابات المحل',h:'<div class="post"><div style="font-size:20px;color:#d7b26d">مخبز السنابل</div><h4 style="margin-top:10px">عرض نهاية الأسبوع</h4><p>خبز طازج من الفرن كل ساعة،<br>وخصم ٢٠٪ على الحلويات بعد الثامنة مساءً.</p><div class="btn" style="margin-top:20px">زورونا اليوم</div></div>'},
+ 'card':{t:'بطاقة أعمال',s:'وجه وظهر بتصميم موحّد',h:'<div class="paper"><h3>بطاقة أعمال</h3><p class="muted" style="margin-bottom:16px">مقاس ٩٠×٥٥ مم، جاهزة للطباعة</p><div style="display:grid;grid-template-columns:1fr 1fr;gap:18px"><div style="background:#0d3b2f;color:#f4eddd;border-radius:14px;padding:22px;height:200px"><div class="mark" style="font-size:20px">&lt;/&gt;</div><b style="display:block;font-size:24px;color:#f4dfa8;margin-top:8px">استوديو ضياء</b><span style="font-size:15px;color:#a9bcb2">تصميم وهوية بصرية</span></div><div style="background:#fff;border:1px solid #e2d9c6;border-radius:14px;padding:22px;height:200px;color:#0d2b23"><b style="font-size:18px">بيانات التواصل</b><p class="muted" style="margin-top:10px;line-height:2">هاتف · ٠٥٠ ٠٠٠ ٠٠٠٠<br>بريد · name@example.com<br>الموقع · example.com</p></div></div></div>'},
+ 'cv':{t:'سيرة ذاتية',s:'تنسيق عربي نظيف وجاهز للطباعة',h:'<div class="paper"><div class="cv"><div class="side"><div style="height:70px;width:70px;border-radius:50%;background:#e6dcc6;margin-bottom:16px"></div><p class="muted" style="font-size:15px;line-height:2">الاسم<br>المسمى الوظيفي<br><br>الهاتف<br>البريد<br>المدينة</p></div><div class="body"><h4>سيرة ذاتية</h4><p>محاسب · خبرة في الحسابات والمخزون</p><div style="height:1px;background:#e2d9c6;margin:14px 0"></div><b style="font-size:17px;color:#0d2b23">الخبرة العملية</b><p style="margin-top:6px">محاسب — شركة تجارية، ٢٠٢٠ إلى اليوم<br>إعداد القيود الشهرية وتسويات المخزون</p><div style="height:1px;background:#e2d9c6;margin:14px 0"></div><b style="font-size:17px;color:#0d2b23">التعليم</b><p style="margin-top:6px">بكالوريوس محاسبة</p><div style="height:1px;background:#e2d9c6;margin:14px 0"></div><b style="font-size:17px;color:#0d2b23">المهارات</b><p style="margin-top:6px">إكسل · برامج المحاسبة · التقارير المالية</p></div></div></div>'},
+ 'tr':{t:'ترجمة احترافية',s:'عربي وإنجليزي جنباً إلى جنب',h:'<div class="paper"><h3>ترجمة عربي ⇄ إنجليزي</h3><p class="muted" style="margin-bottom:16px">مستندات، ومراسلات، ووصف خدمات</p><div class="tr"><div><h5>العربية</h5>نلتزم بتسليم العمل في الموعد المتفق عليه، مع مراجعة لغوية قبل التسليم.</div><div dir="ltr" style="text-align:left"><h5 style="text-align:left">English</h5>We deliver on the agreed date, with a language review before handover.</div></div></div>'}
+};
+const id=new URLSearchParams(location.search).get('s')||'sys-dash';
+const p=P[id]||P['sys-dash'];
+document.getElementById('stage').innerHTML=p.h;
+document.getElementById('capT').textContent=p.t;
+document.getElementById('capS').textContent=p.s+' — أسماء وبيانات وهمية، للعرض فقط';
+</script></body></html>
