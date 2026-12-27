@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم النخلة — قائمة الطعام</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04231c;--bg2:#073328;--gold:#d7b26d;--gold-l:#f4dfa8;--cream:#f4eddd;--cream-2:#d8cdb6;--dim:#a9bcb2;--line:rgba(215,178,109,.26);--card:rgba(7,51,40,.62)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--cream);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;padding-bottom:96px}
+.demo{background:#f4dfa8;color:#04231c;text-align:center;font-size:12.5px;font-weight:600;padding:9px 14px;letter-spacing:.01em;position:sticky;top:0;z-index:60}
+.top{position:sticky;top:33px;z-index:50;display:flex;align-items:center;gap:10px;padding:10px 16px;background:rgba(4,35,28,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .nm{font-weight:700;font-size:16px;color:var(--gold-l);letter-spacing:.02em}
+.top .sp{flex:1}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;font-size:12px}
+.lang button{background:none;border:0;color:var(--cream-2);padding:6px 11px;font:inherit;cursor:pointer}
+.lang button.on{background:rgba(215,178,109,.18);color:var(--gold-l);font-weight:600}
+.cartbtn{position:relative;background:rgba(215,178,109,.14);border:1px solid var(--line);border-radius:999px;color:var(--gold-l);padding:7px 13px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.cartbtn b{position:absolute;inset-inline-start:-4px;top:-6px;background:var(--gold);color:#04231c;border-radius:999px;min-width:18px;height:18px;font-size:11px;display:grid;place-items:center;padding:0 4px}
+.hero{position:relative;height:250px;overflow:hidden;display:flex;align-items:flex-end}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .ov{position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,35,28,.15) 0%,rgba(4,35,28,.55) 45%,#04231c 100%)}
+.hero .in{position:relative;padding:20px 20px 22px}
+.hero .k{font-size:11.5px;letter-spacing:.22em;color:var(--gold);text-transform:uppercase}
+.hero h1{margin:6px 0 4px;font-size:32px;color:#fff;letter-spacing:.01em;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.hero p{margin:0;font-size:13px;color:var(--cream-2)}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:14px 16px 6px;scrollbar-width:none;position:sticky;top:93px;z-index:40;background:linear-gradient(180deg,#04231c 70%,rgba(4,35,28,0))}
+.cats::-webkit-scrollbar{display:none}
+.cats button{flex:none;font:inherit;font-size:12.5px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:rgba(7,51,40,.6);color:var(--cream-2);cursor:pointer}
+.cats button.on{background:rgba(215,178,109,.16);border-color:var(--gold);color:var(--gold-l);font-weight:600}
+.wrap{padding:6px 16px 0;max-width:560px;margin:0 auto}
+.sec{margin:20px 0 10px;font-size:15px;color:var(--gold-l);display:flex;align-items:center;gap:10px;font-weight:600}
+.sec:after{content:"";flex:1;height:1px;background:var(--line)}
+.dish{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;margin-bottom:10px}
+.dish img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none;background:#0a3d30}
+.dish .t{flex:1;min-width:0}
+.dish b{display:block;font-size:14.5px;font-weight:600;color:var(--cream)}
+.dish small{display:block;font-size:11.5px;color:var(--dim);margin-top:3px;line-height:1.6}
+.dish .row{display:flex;align-items:center;gap:8px;margin-top:7px}
+.dish .p{font-size:13px;color:var(--gold-l);font-weight:600}
+.dish .add{margin-inline-start:auto;background:rgba(215,178,109,.16);border:1px solid var(--line);color:var(--gold-l);border-radius:10px;width:30px;height:30px;font-size:18px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.tag{font-size:10px;color:var(--gold);border:1px solid var(--line);border-radius:6px;padding:1px 5px;margin-inline-start:6px;vertical-align:1px}
+.bar{position:fixed;inset-inline:12px;bottom:12px;z-index:70;display:flex;align-items:center;gap:12px;background:#0a3d30;border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 12px 34px rgba(0,0,0,.45);transform:translateY(140%);transition:transform .25s ease}
+.bar.show{transform:none}
+.bar .info{flex:1;font-size:12.5px;color:var(--cream-2)}
+.bar .info b{display:block;color:var(--gold-l);font-size:14px}
+.bar button{font:inherit;font-weight:600;background:var(--gold);color:#04231c;border:0;border-radius:12px;padding:11px 18px;font-size:13.5px;cursor:pointer}
+.sheet{position:fixed;inset:0;z-index:90;display:none;background:rgba(2,15,12,.6)}
+.sheet.open{display:block}
+.sheet .panel{position:absolute;inset-inline:0;bottom:0;max-height:86vh;overflow:auto;background:#073328;border-top:1px solid var(--line);border-radius:20px 20px 0 0;padding:18px 16px 26px;max-width:560px;margin:0 auto}
+.sheet h3{margin:0 0 12px;font-size:17px;color:var(--gold-l)}
+.ci{display:flex;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(215,178,109,.14);font-size:13px}
+.ci .n{flex:1}
+.ci .q{display:flex;align-items:center;gap:8px}
+.ci .q button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:none;color:var(--gold-l);font-size:15px;line-height:1;cursor:pointer}
+.ci .q span{min-width:16px;text-align:center;font-weight:600}
+.tot{display:flex;justify-content:space-between;margin:14px 0 4px;font-size:15px;font-weight:600;color:var(--gold-l)}
+.sheet .go{width:100%;margin-top:12px;background:var(--gold);color:#04231c;border:0;border-radius:14px;padding:14px;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.sheet .cl{width:100%;margin-top:8px;background:none;border:0;color:var(--dim);font:inherit;font-size:12.5px;padding:8px;cursor:pointer}
+.done{text-align:center;padding:14px 4px 6px}
+.done .ic{width:54px;height:54px;border-radius:50%;background:rgba(215,178,109,.18);border:1px solid var(--gold);color:var(--gold-l);display:grid;place-items:center;margin:0 auto 12px;font-size:26px}
+.done p{font-size:12.5px;color:var(--cream-2);line-height:1.9}
+.credits{max-width:560px;margin:26px auto 0;padding:0 16px 20px;font-size:10.5px;color:#7e948b;line-height:1.9;text-align:center}
+.credits a{color:#8fa79d}
+</style></head>
+<body>
+<div class="demo" id="demoBar">نموذج تجريبي — الأسعار والأطباق للعرض فقط</div>
+<div class="top">
+  <span class="nm" id="brand">مطعم النخلة</span>
+  <span class="sp"></span>
+  <div class="lang"><button id="ar" class="on" onclick="setLang('ar')">عربي</button><button id="en" onclick="setLang('en')">EN</button></div>
+  <button class="cartbtn" onclick="openCart()"><span id="cartLbl">السلة</span><b id="cnt" style="display:none">0</b></button>
+</div>
+
+<div class="hero">
+  <img src="../../assets/menu/mixedgrill.jpg" alt="">
+  <div class="ov"></div>
+  <div class="in">
+    <div class="k" id="heroK">مأكولات شرقية</div>
+    <h1 id="heroT">قائمة الطعام</h1>
+    <p id="heroP">تُحدَّث الأسعار مباشرة من لوحة الإدارة</p>
+  </div>
+</div>
+
+<div class="cats" id="cats"></div>
+<div class="wrap" id="menu"></div>
+<p class="credits" id="credits">صور الأطباق من ويكيميديا كومنز برخص حرة (CC BY-SA / CC BY) — <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">commons.wikimedia.org</a><br>نموذج توضيحي من Bitlane — اسم المطعم والأطباق والأسعار وهمية، ولا يُرسل أي طلب.</p>
+
+<div class="bar" id="bar">
+  <div class="info"><b id="barTot">0 د.إ</b><span id="barCnt">0 صنف</span></div>
+  <button onclick="openCart()" id="barBtn">عرض السلة</button>
+</div>
+
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeCart()">
+  <div class="panel" id="panel"></div>
+</div>
+
+<script>
+const DISHES=[
+ {id:'hummus',cat:'st',img:'hummus.jpg',ar:'حمص بالطحينة',en:'Hummus with tahini',dar:'حمص مهروس مع زيت الزيتون والصنوبر',den:'Creamy hummus, olive oil and pine nuts',p:22},
+ {id:'mutabbal',cat:'st',img:'mutabbal.jpg',ar:'متبل باذنجان',en:'Smoky mutabbal',dar:'باذنجان مشوي على الفحم مع اللبن والنعناع',den:'Charred aubergine with yoghurt and mint',p:24},
+ {id:'sambousek',cat:'st',img:'sambousek.jpg',ar:'سمبوسة جبن',en:'Cheese sambousek',dar:'أربع قطع مقرمشة مع صوص حار',den:'Four crisp parcels with a hot dip',p:18},
+ {id:'mixedgrill',cat:'gr',img:'mixedgrill.jpg',ar:'مشاوي مشكّلة',en:'Mixed grill',dar:'كباب وشيش طاووق وريش غنم مع أرز أو خبز',den:'Kofta, shish tawook and lamb ribs with rice or bread',p:95},
+ {id:'tawook',cat:'gr',img:'tawook.jpg',ar:'شيش طاووق',en:'Shish tawook',dar:'دجاج متبّل بالثوم مع بطاطس مشوية',den:'Garlic-marinated chicken with roast potatoes',p:62},
+ {id:'kebab',cat:'gr',img:'kebab.jpg',ar:'كباب لحم',en:'Lamb kofta kebab',dar:'لحم بقري مفروم بالبقدونس والبصل',den:'Minced beef with parsley and onion',p:68},
+ {id:'kabsa',cat:'mn',img:'kabsa.jpg',ar:'كبسة دجاج',en:'Chicken kabsa',dar:'أرز بسمتي مع دجاج وبهارات الكبسة',den:'Basmati rice with chicken and kabsa spice',p:48},
+ {id:'maqluba',cat:'mn',img:'maqluba.jpg',ar:'مقلوبة باذنجان',en:'Eggplant maqluba',dar:'أرز وباذنجان وجزر مع اللوز المحمّص',den:'Rice, aubergine and carrot with toasted almonds',p:42},
+ {id:'kunafa',cat:'ds',img:'kunafa.jpg',ar:'كنافة بالقشطة',en:'Kunafa with cream',dar:'تُقدَّم ساخنة مع القطر',den:'Served hot with sugar syrup',p:26},
+ {id:'baklava',cat:'ds',img:'baklava.jpg',ar:'بقلاوة مشكّلة',en:'Assorted baklava',dar:'بالفستق الحلبي',den:'With Aleppo pistachio',p:22}
+];
+const CATS=[{id:'all',ar:'الكل',en:'All'},{id:'st',ar:'المقبلات',en:'Starters'},{id:'gr',ar:'المشاوي',en:'Grill'},{id:'mn',ar:'الأطباق الرئيسية',en:'Mains'},{id:'ds',ar:'الحلويات',en:'Desserts'}];
+const TXT={
+ ar:{cur:'د.إ',cart:'السلة',view:'عرض السلة',empty:'السلة فارغة.',items:'صنف',total:'الإجمالي',go:'تأكيد الطلب',close:'متابعة التصفح',doneT:'تم استلام طلبك',doneP:'هذا نموذج تجريبي: لم يُرسل أي طلب إلى أي مطعم، ولم يُحصَّل أي مبلغ.',demo:'نموذج تجريبي — الأسعار والأطباق للعرض فقط',brand:'مطعم النخلة',heroK:'مأكولات شرقية',heroT:'قائمة الطعام',heroP:'تُحدَّث الأسعار مباشرة من لوحة الإدارة',sheet:'طلبك',add:'أضف'},
+ en:{cur:'AED',cart:'Cart',view:'View cart',empty:'Your cart is empty.',items:'items',total:'Total',go:'Place order',close:'Keep browsing',doneT:'Order received',doneP:'This is a demo: no order was sent to any restaurant and no payment was taken.',demo:'Demo — dishes and prices for display only',brand:'Al Nakhlah Restaurant',heroK:'Levantine kitchen',heroT:'Our menu',heroP:'Prices update live from the dashboard',sheet:'Your order',add:'Add'}
+};
+let lang='ar', cat='all', cart={};
+const T=()=>TXT[lang];
+function money(n){return lang==='ar'? n+' د.إ' : 'AED '+n}
+function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');
+ document.getElementById('ar').className=(l==='ar'?'on':'');document.getElementById('en').className=(l==='en'?'on':'');
+ document.getElementById('demoBar').textContent=T().demo;document.getElementById('brand').textContent=T().brand;
+ document.getElementById('heroK').textContent=T().heroK;document.getElementById('heroT').textContent=T().heroT;
+ document.getElementById('heroP').textContent=T().heroP;document.getElementById('cartLbl').textContent=T().cart;
+ document.getElementById('barBtn').textContent=T().view;
+ render();updateBar();if(document.getElementById('sheet').classList.contains('open'))openCart();}
+function render(){
+ const c=document.getElementById('cats');c.innerHTML='';
+ CATS.forEach(x=>{const b=document.createElement('button');b.textContent=x[lang];b.className=(cat===x.id?'on':'');b.onclick=()=>{cat=x.id;render()};c.appendChild(b)});
+ const m=document.getElementById('menu');m.innerHTML='';
+ CATS.filter(x=>x.id!=='all').forEach(sec=>{
+  const list=DISHES.filter(d=>d.cat===sec.id);if(!list.length)return;
+  if(cat!=='all'&&cat!==sec.id)return;
+  const h=document.createElement('div');h.className='sec';h.textContent=sec[lang];m.appendChild(h);
+  list.forEach(d=>{
+   const el=document.createElement('div');el.className='dish';
+   el.innerHTML='<img loading="lazy" src="../../assets/menu/'+d.img+'" alt="">'+
+    '<div class="t"><b>'+d[lang]+'</b><small>'+(lang==='ar'?d.dar:d.den)+'</small>'+
+    '<div class="row"><span class="p">'+money(d.p)+'</span>'+
+    '<button class="add" title="'+T().add+'" onclick="add(\''+d.id+'\')">+</button></div></div>';
+   m.appendChild(el);
+  });
+ });
+}
+function add(id){cart[id]=(cart[id]||0)+1;updateBar()}
+function sub(id){if(!cart[id])return;cart[id]--;if(!cart[id])delete cart[id];updateBar();openCart()}
+function count(){return Object.values(cart).reduce((a,b)=>a+b,0)}
+function total(){return Object.entries(cart).reduce((s,[id,q])=>s+DISHES.find(d=>d.id===id).p*q,0)}
+function updateBar(){
+ const n=count(),t=total(),b=document.getElementById('bar'),cb=document.getElementById('cnt');
+ document.getElementById('barTot').textContent=money(t);
+ document.getElementById('barCnt').textContent=(lang==='ar'? n+' صنف في السلة' : n+' '+T().items+' in cart');
+ cb.textContent=n;cb.style.display=n?'grid':'none';
+ b.classList.toggle('show',n>0);
+}
+function openCart(){
+ const p=document.getElementById('panel');
+ if(!count()){p.innerHTML='<h3>'+T().sheet+'</h3><p style="font-size:13px;color:var(--dim)">'+T().empty+'</p><button class="cl" onclick="closeCart()">'+T().close+'</button>';
+  document.getElementById('sheet').classList.add('open');return}
+ let rows='';
+ Object.entries(cart).forEach(([id,q])=>{const d=DISHES.find(x=>x.id===id);
+  rows+='<div class="ci"><span class="n">'+d[lang]+'</span><span class="q"><button onclick="sub(\''+id+'\')">−</button><span>'+q+'</span><button onclick="add(\''+id+'\')">+</button></span><span style="min-width:64px;text-align:end;color:var(--gold-l)">'+money(d.p*q)+'</span></div>'});
+ p.innerHTML='<h3>'+T().sheet+'</h3>'+rows+'<div class="tot"><span>'+T().total+'</span><span>'+money(total())+'</span></div>'+
+  '<button class="go" onclick="place()">'+T().go+'</button><button class="cl" onclick="closeCart()">'+T().close+'</button>';
+ document.getElementById('sheet').classList.add('open');
+}
+function closeCart(){document.getElementById('sheet').classList.remove('open')}
+function place(){
+ document.getElementById('panel').innerHTML='<div class="done"><div class="ic">✓</div><h3 style="margin-bottom:8px">'+T().doneT+'</h3><p>'+T().doneP+'</p>'+
+  '<button class="cl" style="margin-top:14px" onclick="reset()">'+T().close+'</button></div>';
+}
+function reset(){cart={};updateBar();closeCart()}
+setLang('ar');
+</script>
+</body></html>
