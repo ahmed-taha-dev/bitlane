@@ -22,3 +22,5 @@ body{
 .rule{width:120px;height:2px;background:linear-gradient(90deg,transparent,#d7b26d,transparent);margin:34px 0}
 .shot{width:640px;border-radius:26px;border:2px solid rgba(215,178,109,.35);margin-top:30px}
 .tag{display:inline-block;font-size:24px;color:#a9822f;border:2px dashed rgba(215,178,109,.4);border-radius:14px;padding:6px 18px;margin-top:22px}
+
+.gl{color:#d7b26d;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:600;font-size:.55em;letter-spacing:-.08em;margin-inline-end:.2em;vertical-align:.1em}
