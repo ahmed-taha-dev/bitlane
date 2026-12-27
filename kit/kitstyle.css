@@ -11,7 +11,7 @@ body{
 .mk{width:120px;height:120px;margin-bottom:26px}
 .mk.sm{width:84px;height:84px;margin-bottom:18px}
 .eyebrow{font-size:26px;letter-spacing:.14em;color:#a9822f;border:2px solid rgba(215,178,109,.35);border-radius:999px;padding:8px 26px;margin-bottom:30px}
-.brand{font-family:"Amiri","Noto Naskh Arabic",serif;font-weight:700;font-size:150px;line-height:1.1;
+.brand{font-family:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;font-weight:700;font-size:150px;line-height:1.1;
   background:linear-gradient(180deg,#fff8e6 8%,#f4dfa8 40%,#d7b26d 66%,#b08637 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hook{font-size:56px;font-weight:600;color:#f0e6cf;margin-top:26px;line-height:1.45}
 .sub{font-size:34px;color:#cbbfa4;margin-top:22px;line-height:1.7;max-width:22em}
