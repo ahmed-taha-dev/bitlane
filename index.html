@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bitlane — شريكك في التحول الرقمي</title>
+<title>Bitlane — شريكك في التحول الرقمي | حلول برمجية للأعمال</title>
 <meta name="description" content="Bitlane: تصميم وتطوير الحلول البرمجية للشركات والمحلات، من الفكرة حتى التشغيل — تطبيقات الأعمال، والمواقع الإلكترونية، وقوائم الطعام الرقمية، والبرمجة حسب الطلب.">
 <meta name="theme-color" content="#04231c">
 <meta name="color-scheme" content="dark">
@@ -20,7 +20,7 @@
 :root{
   --em-950:#021713; --em-900:#04231c; --em-800:#073328; --em-700:#0b4436;
   --gold:#d7b26d; --gold-2:#f4dfa8; --gold-3:#a9822f;
-  --cream:#f7f1e2; --cream-2:#cbbfa4; --ink-dim:#93a89e;
+  --cream:#f7f1e2; --cream-2:#d8cdb6; --ink-dim:#a9bcb2;
   --line:rgba(215,178,109,.26);
   --card:linear-gradient(180deg,rgba(9,58,47,.72),rgba(4,30,24,.92));
   --font-brand:"IBM Plex Sans Arabic","Inter",system-ui,sans-serif;
@@ -165,6 +165,10 @@ a{color:inherit}
 footer{margin-top:26px;text-align:center;color:var(--ink-dim);font-size:12px;line-height:2}
 footer .sep{display:block;width:46px;height:1px;margin:0 auto 12px;background:linear-gradient(90deg,transparent,var(--line),transparent)}
 footer b{color:var(--gold-3);font-weight:600}
+.tagline{font-size:clamp(15px,4.4vw,17px);font-weight:600;color:#e6d9b6;margin:6px auto 10px;max-width:24em;line-height:1.8}
+.qrbox{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:18px;font-size:12.5px;color:var(--ink-dim)}
+.qrbox img{border-radius:10px;border:1px solid rgba(215,178,109,.35);background:#f6efdd;padding:4px}
+.num{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;letter-spacing:.04em;color:#f4dfa8;margin-top:14px}
 </style>
 </head>
 <body>
@@ -173,15 +177,16 @@ footer b{color:var(--gold-3);font-weight:600}
   <nav class="top">
     <span class="nm" dir="ltr"><span class="gl">&lt;/&gt;</span>Bitlane</span>
     <span class="sp"></span>
-    <a class="mini" href="#contact">تواصل معنا</a>
+    <a class="mini" href="https://wa.me/971563573840" target="_blank" rel="noopener">اطلب عرض سعر</a>
   </nav>
 
   <header class="hero">
     <h1 class="brand" dir="ltr"><span class="gl">&lt;/&gt;</span>Bitlane</h1>
     <p class="claim">شريكك في التحول الرقمي.</p>
+    <p class="tagline">نحوّل أفكارك إلى حلول رقمية تنمّي أعمالك.</p>
     <p class="sub">نحن متخصصون في تصميم وتطوير الحلول البرمجية للشركات والمحلات، من الفكرة حتى التشغيل.</p>
     <div class="cta">
-      <a class="btn" href="#services">الخدمات</a>
+      <a class="btn" href="https://wa.me/971563573840" target="_blank" rel="noopener">اطلب عرض سعر الآن</a>
       <a class="btn ghost" href="#work">شاهد أعمالنا</a>
     </div>
   </header>
@@ -191,23 +196,23 @@ footer b{color:var(--gold-3);font-weight:600}
     <div class="grid two">
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
-        <h3>تطبيقات الأعمال</h3>
+        <h3>أنظمة وتطبيقات الأعمال</h3>
         <p>أنظمة الحضور والانصراف، وجداول المناوبات، والتقارير الشهرية.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg></div>
-        <h3>المواقع الإلكترونية</h3>
+        <h3>تصميم وتطوير المواقع والمتاجر الإلكترونية</h3>
         <p>واجهة احترافية لنشاطك، سريعة ومتوافقة مع جميع الهواتف.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3h16v18l-4-2-4 2-4-2-4 2z"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></div>
-        <h3>قوائم الطعام الرقمية</h3>
+        <h3>قوائم طعام إلكترونية تفاعلية</h3>
         <p>يفتحها العميل برمز QR، وتُحدَّث أسعارها فوراً.</p>
       </div>
       <div class="card">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 7h16M4 12h16M4 17h10"/><circle cx="18" cy="17" r="2"/></svg></div>
-        <h3>برمجة حسب الطلب</h3>
-        <p>نظام يُبنى خصيصاً لطريقة عملك.</p>
+        <h3>حلول برمجية مصممة خصيصًا لعملك</h3>
+        <p>نظام يُبنى على طريقة عملك، بعد دراسة المتطلبات.</p>
       </div>
     </div>
   </section>
@@ -218,17 +223,18 @@ footer b{color:var(--gold-3);font-weight:600}
       <span>تصميم أنيق</span>
       <span>سهولة في الاستخدام</span>
       <span>العربية والإنجليزية</span>
-      <span>دعم بعد التسليم</span>
+      <span>دعم فني مستمر بعد التسليم</span>
     </div>
   </section>
 
   <section class="sec" id="work">
-    <div class="sec-head"><span class="k">أعمالنا</span><h2>نموذج من أعمالنا</h2></div>
+    <div class="sec-head"><span class="k">أعمالنا</span><h2>نماذج من أعمالنا</h2></div>
+    <p class="hint">نماذج توضيحية ببيانات وهمية، تُظهر مستوى التصميم والتشغيل.</p>
     <div class="work">
       <a href="demo/gate-log/" target="_blank" rel="noopener">
         <img class="shot" src="assets/work-gate.jpg" alt="نموذج نظام حضور وانصراف ببيانات وهمية" loading="lazy" width="780" height="585">
         <div class="body">
-          <p class="t">نظام حضور وانصراف — نموذج تجريبي</p>
+          <p class="t">نظام حضور وانصراف — نموذج توضيحي</p>
           <p class="d">تسجيل الدخول والخروج، وملخص اليوم، وقائمة الفريق. الأسماء والأرقام للعرض فقط.</p>
           <span class="u">bitlane / demo / gate-log</span>
         </div>
@@ -241,7 +247,7 @@ footer b{color:var(--gold-3);font-weight:600}
     <ol class="steps">
       <li><b>نتحدث</b> تشرح لنا طبيعة عملك وما تحتاجه، ونقدّم عرضاً واضحاً لما سنقوم به وتكلفته.</li>
       <li><b>تشاهد نموذجاً</b> نموذج تجريبي على هاتفك، وتعدّله كما ترغب.</li>
-      <li><b>التشغيل والتسليم</b> يعمل النظام على حسابك، ونعلّمك إدارته بنفسك.</li>
+      <li><b>التشغيل والتسليم</b> يعمل النظام على حسابك، ونعلّمك إدارته بنفسك، مع دعم فني مستمر.</li>
     </ol>
   </section>
 
@@ -250,13 +256,23 @@ footer b{color:var(--gold-3);font-weight:600}
     <div class="faq">
       <details><summary>كم يستغرق العمل؟</summary><p>يعتمد على حجم العمل، وتُكتب المدة في عرض السعر قبل البدء.</p></details>
       <details><summary>هل الأسعار بالدرهم؟</summary><p>نعم، عرض السعر بالدرهم ومكتوب: ما ستحصل عليه والمدة.</p></details>
+      <details><summary>هل الخدمات متاحة بالعربية والإنجليزية؟</summary><p>نعم، نصمّم الواجهة بالعربية والإنجليزية بحسب جمهورك.</p></details>
       <details><summary>إلى أين تذهب البيانات؟</summary><p>تبقى لديك — على حسابك أو جهازك، ولا تُباع بيانات العملاء.</p></details>
     </div>
   </section>
 
   <section class="contact" id="contact">
-    <h2>كيف نبدأ؟</h2>
-    <p>تواصل معنا على واتساب وأخبرنا بطبيعة عملك، وسنرسل لك عرض سعر مكتوباً.</p>
+    <h2>اطلب عرض سعرك الآن</h2>
+    <p>أخبرنا بطبيعة عملك وما تحتاجه، وسنرسل لك عرض سعر مكتوباً بالدرهم. نرد عادةً خلال يوم عمل.</p>
+    <div class="cta" style="margin-top:18px">
+      <a class="btn" href="https://wa.me/971563573840" target="_blank" rel="noopener">تواصل على واتساب</a>
+      <a class="btn ghost" href="tel:+971563573840">اتصل الآن</a>
+    </div>
+    <p class="num" dir="ltr">+971 56 357 3840</p>
+    <div class="qrbox">
+      <img src="assets/qr.png" alt="رمز QR يفتح محادثة واتساب مع Bitlane" width="120" height="120" loading="lazy">
+      <span>امسح الرمز لفتح محادثة واتساب</span>
+    </div>
   </section>
 
   <footer>
