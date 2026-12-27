@@ -88,7 +88,7 @@ body{background:var(--bg);color:var(--cream);font-family:"IBM Plex Sans Arabic",
 <p class="credits" id="credits">صور الأطباق من ويكيميديا كومنز برخص حرة (CC BY-SA / CC BY) — <a href="https://commons.wikimedia.org" target="_blank" rel="noopener">commons.wikimedia.org</a><br>نموذج توضيحي من Bitlane — اسم المطعم والأطباق والأسعار وهمية، ولا يُرسل أي طلب.</p>
 
 <div class="bar" id="bar">
-  <div class="info"><b id="barTot">0 د.إ</b><span id="barCnt">0 صنف</span></div>
+  <div class="info"><b id="barTot">0</b><span id="barCnt">0 صنف</span></div>
   <button onclick="openCart()" id="barBtn">عرض السلة</button>
 </div>
 
@@ -111,12 +111,12 @@ const DISHES=[
 ];
 const CATS=[{id:'all',ar:'الكل',en:'All'},{id:'st',ar:'المقبلات',en:'Starters'},{id:'gr',ar:'المشاوي',en:'Grill'},{id:'mn',ar:'الأطباق الرئيسية',en:'Mains'},{id:'ds',ar:'الحلويات',en:'Desserts'}];
 const TXT={
- ar:{cur:'د.إ',cart:'السلة',view:'عرض السلة',empty:'السلة فارغة.',items:'صنف',total:'الإجمالي',go:'تأكيد الطلب',close:'متابعة التصفح',doneT:'تم استلام طلبك',doneP:'هذا نموذج تجريبي: لم يُرسل أي طلب إلى أي مطعم، ولم يُحصَّل أي مبلغ.',demo:'نموذج تجريبي — الأسعار والأطباق للعرض فقط',brand:'مطعم النخلة',heroK:'مأكولات شرقية',heroT:'قائمة الطعام',heroP:'تُحدَّث الأسعار مباشرة من لوحة الإدارة',sheet:'طلبك',add:'أضف'},
- en:{cur:'AED',cart:'Cart',view:'View cart',empty:'Your cart is empty.',items:'items',total:'Total',go:'Place order',close:'Keep browsing',doneT:'Order received',doneP:'This is a demo: no order was sent to any restaurant and no payment was taken.',demo:'Demo — dishes and prices for display only',brand:'Al Nakhlah Restaurant',heroK:'Levantine kitchen',heroT:'Our menu',heroP:'Prices update live from the dashboard',sheet:'Your order',add:'Add'}
+ ar:{cur:'',cart:'السلة',view:'عرض السلة',empty:'السلة فارغة.',items:'صنف',total:'الإجمالي',go:'تأكيد الطلب',close:'متابعة التصفح',doneT:'تم استلام طلبك',doneP:'هذا نموذج تجريبي: لم يُرسل أي طلب إلى أي مطعم، ولم يُحصَّل أي مبلغ.',demo:'نموذج تجريبي — الأسعار والأطباق للعرض فقط',brand:'مطعم النخلة',heroK:'مأكولات شرقية',heroT:'قائمة الطعام',heroP:'تُحدَّث الأسعار مباشرة من لوحة الإدارة',sheet:'طلبك',add:'أضف'},
+ en:{cur:'',cart:'Cart',view:'View cart',empty:'Your cart is empty.',items:'items',total:'Total',go:'Place order',close:'Keep browsing',doneT:'Order received',doneP:'This is a demo: no order was sent to any restaurant and no payment was taken.',demo:'Demo — dishes and prices for display only',brand:'Al Nakhlah Restaurant',heroK:'Levantine kitchen',heroT:'Our menu',heroP:'Prices update live from the dashboard',sheet:'Your order',add:'Add'}
 };
 let lang='ar', cat='all', cart={};
 const T=()=>TXT[lang];
-function money(n){return lang==='ar'? n+' د.إ' : 'AED '+n}
+function money(n){return String(n)}
 function setLang(l){lang=l;document.documentElement.lang=l;document.documentElement.dir=(l==='ar'?'rtl':'ltr');
  document.getElementById('ar').className=(l==='ar'?'on':'');document.getElementById('en').className=(l==='en'?'on':'');
  document.getElementById('demoBar').textContent=T().demo;document.getElementById('brand').textContent=T().brand;
